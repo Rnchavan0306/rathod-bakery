@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rathod Bakery (राठोड बेकरी हाऊस) | Freshness in Every Bite • Mukhed</title>
-    <meta name="description" content="Rathod Bakery in Mukhed, Maharashtra - Freshly baked cakes, cupcakes, pastries, cookies, bread & snacks. Order online on WhatsApp: +91 7058122963.">
+    <title>Rathod Bakery (राठोड बेकरी हाऊस) | Luxury Cakes & Patisserie • Mukhed</title>
+    <meta name="description" content="Rathod Bakery (rathodbakery.in) in Mukhed, Maharashtra. Freshly baked luxury cakes, pastries, cupcakes, cookies, bread & snacks. Order on WhatsApp: +91 7058122963.">
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
 
-    <!-- Google Fonts: Poppins, Lobster Two, Pacifico, Caveat -->
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Lobster+Two:ital,wght@0,700;1,700&family=Pacifico&family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600;1,700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
@@ -22,27 +22,43 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Poppins', 'sans-serif'],
-                        script: ['"Lobster Two"', 'cursive'],
-                        hand: ['Caveat', 'cursive'],
+                        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
                     },
                     colors: {
-                        choco: {
-                            950: '#1f100a',
-                            900: '#2d160d',
-                            800: '#4a2314',
-                            700: '#642f1a',
-                        },
+                        obsidian: '#0d080c',
+                        espresso: '#170d14',
+                        plum: '#22131d',
                         berry: {
-                            500: '#e11d74',
-                            600: '#c80f5f',
-                            700: '#9d0b4b',
+                            400: '#ff5296',
+                            500: '#ff2e7e',
+                            600: '#e11d74',
+                            700: '#be125c',
                         },
                         gold: {
                             300: '#fde68a',
                             400: '#fbbf24',
                             500: '#f59e0b',
-                            600: '#d97706',
+                        },
+                        cream: '#fdf2f8',
+                    },
+                    animation: {
+                        'marquee': 'marquee 28s linear infinite',
+                        'float-slow': 'floatSlow 6s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 2.4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        marquee: {
+                            '0%': { transform: 'translateX(0%)' },
+                            '100%': { transform: 'translateX(-50%)' },
+                        },
+                        floatSlow: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { boxShadow: '0 0 18px rgba(255, 46, 126, 0.45)' },
+                            '50%': { boxShadow: '0 0 32px rgba(255, 46, 126, 0.85), 0 0 12px rgba(251, 191, 36, 0.4)' },
                         }
                     }
                 }
@@ -52,797 +68,979 @@
 
     <style>
         body {
-            background: linear-gradient(180deg, #fff5f9 0%, #ffffff 35%, #fdf6f9 100%);
-            font-family: 'Poppins', sans-serif;
+            background-color: #0d080c;
+            color: #fdf2f8;
+            font-family: 'Plus Jakarta Sans', sans-serif;
             overflow-x: hidden;
         }
 
-        /* Glossy Pink / Magenta CTA Buttons */
-        .btn-pink-gloss {
-            background: linear-gradient(180deg, #ff3e96 0%, #d80066 55%, #b10052 100%);
-            box-shadow: 0 6px 18px rgba(216, 0, 102, 0.4), inset 0 2px 3px rgba(255, 255, 255, 0.55);
-            border: 1.5px solid rgba(255, 255, 255, 0.5);
-            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        /* Ambient Background Glow Orbs */
+        .orb-berry {
+            background: radial-gradient(circle, rgba(255, 46, 126, 0.24) 0%, rgba(225, 29, 116, 0.05) 45%, transparent 70%);
         }
-        .btn-pink-gloss:hover {
+        .orb-gold {
+            background: radial-gradient(circle, rgba(251, 191, 36, 0.16) 0%, rgba(245, 158, 11, 0.04) 45%, transparent 70%);
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: linear-gradient(145deg, rgba(34, 19, 29, 0.78) 0%, rgba(20, 11, 18, 0.85) 100%);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+        }
+        .glass-card:hover {
+            border-color: rgba(255, 46, 126, 0.38);
+        }
+
+        /* Glowing Neon Berry CTA */
+        .btn-berry {
+            background: linear-gradient(135deg, #ff2e7e 0%, #e11d74 55%, #b80c58 100%);
+            box-shadow: 0 8px 25px rgba(255, 46, 126, 0.38), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transition: all 0.25s ease;
+        }
+        .btn-berry:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 24px rgba(216, 0, 102, 0.5), inset 0 2px 4px rgba(255, 255, 255, 0.7);
+            box-shadow: 0 12px 32px rgba(255, 46, 126, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.45);
         }
 
-        /* Pill Glass Navigation Bar */
-        .nav-glass-pill {
-            background: linear-gradient(180deg, rgba(255,255,255,0.97) 0%, rgba(255,240,247,0.94) 100%);
-            box-shadow: 0 10px 30px rgba(74, 35, 20, 0.16), inset 0 2px 0 #ffffff;
-            border: 2px solid rgba(255, 255, 255, 0.9);
-        }
-
-        /* Glossy 3D Script Logo & Hero Heading */
-        .hero-rathod-3d {
-            font-family: 'Lobster Two', cursive;
-            font-style: italic;
-            background: linear-gradient(180deg, #ff2a4d 0%, #d40028 45%, #8f0019 100%);
+        /* Gradient Text */
+        .text-luxe-gradient {
+            background: linear-gradient(90deg, #ff5296 0%, #fbbf24 55%, #fde68a 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 5px 0 #ffffff) drop-shadow(0 10px 18px rgba(74, 15, 20, 0.35));
         }
 
-        .hero-bakery-3d {
-            font-family: 'Lobster Two', cursive;
-            font-style: italic;
-            color: #4b1d0e;
-            text-shadow:
-                0 3px 0 #ffffff,
-                0 -2px 0 #ffffff,
-                3px 0 0 #ffffff,
-                -2px 0 0 #ffffff,
-                0 8px 18px rgba(45, 22, 13, 0.35);
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 7px; }
+        ::-webkit-scrollbar-track { background: #0d080c; }
+        ::-webkit-scrollbar-thumb { background: #3b1e31; border-radius: 999px; }
+        ::-webkit-scrollbar-thumb:hover { background: #ff2e7e; }
+
+        /* Veg Indicator Dot */
+        .veg-badge {
+            width: 15px;
+            height: 15px;
+            border: 1.5px solid #22c55e;
+            border-radius: 3px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(13, 8, 12, 0.7);
+        }
+        .veg-badge::after {
+            content: '';
+            width: 7px;
+            height: 7px;
+            border-radius: 9999px;
+            background: #22c55e;
         }
 
-        /* Top Dark Info Bar */
-        .topbar-gradient {
-            background: linear-gradient(90deg, #211008 0%, #3d1d10 50%, #211008 100%);
-            border-bottom: 1.5px solid #d97706;
+        /* Marquee pause on hover */
+        .marquee-track:hover .animate-marquee {
+            animation-play-state: paused;
         }
 
-        /* Trust Strip Metallic Brown + Gold Ribbon */
-        .trust-strip-dark {
-            background: linear-gradient(180deg, #4b2a19 0%, #261209 55%, #1b0c05 100%);
-            border: 2px solid #f59e0b;
-            box-shadow: 0 10px 26px rgba(38, 18, 9, 0.32), inset 0 1px 0 rgba(255, 232, 179, 0.4);
-        }
-
-        .gift-ribbon-gold {
-            background: linear-gradient(135deg, #fde68a 0%, #fbbf24 50%, #f59e0b 100%);
-            border: 2px solid #fff3c4;
-            box-shadow: 0 8px 22px rgba(217, 119, 6, 0.28);
-        }
-
-        /* Floating Category Card */
-        .category-card {
-            background: linear-gradient(180deg, #ffffff 0%, #fff6fa 100%);
-            box-shadow: 0 12px 26px rgba(74, 35, 20, 0.14);
-            border: 2px solid #ffffff;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
-        }
-        .category-card:hover {
-            transform: translateY(-6px);
-            box-shadow: 0 18px 34px rgba(216, 0, 102, 0.22);
-        }
-
-        /* Order Online Purple-Pink Card */
-        .order-card-gradient {
-            background: linear-gradient(135deg, #6d006c 0%, #a2006d 50%, #3d004f 100%);
-            box-shadow: 0 14px 30px rgba(109, 0, 108, 0.32);
-        }
-
-        /* Hero Slider Fade */
-        .hero-slide {
+        /* Reveal animation */
+        .reveal {
+            opacity: 0;
+            transform: translateY(24px);
             transition: opacity 0.65s ease, transform 0.65s ease;
         }
-
-        /* Floating animation for cupcakes / badge */
-        @keyframes gentleFloat {
-            0%, 100% { transform: translateY(0px); }
-            50% { transform: translateY(-6px); }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
         }
-        .animate-float {
-            animation: gentleFloat 4s ease-in-out infinite;
+
+        /* Bento Image Zoom */
+        .bento-card img {
+            transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .bento-card:hover img {
+            transform: scale(1.08);
         }
     </style>
 </head>
-<body class="text-stone-800 antialiased">
+<body class="relative selection:bg-berry-500 selection:text-white">
 
-    <!-- ==================== 1. TOP INFO BAR ==================== -->
-    <div class="topbar-gradient text-amber-50 text-xs py-2 px-4">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-            <!-- Left Info -->
-            <div class="flex flex-wrap items-center gap-x-5 gap-y-1">
-                <span class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-location-dot text-gold-400"></i>
-                    <span>Mukhed, Maharashtra</span>
-                </span>
-                <a href="tel:+917058122963" class="flex items-center gap-1.5 hover:text-gold-300 transition-colors">
-                    <i class="fa-solid fa-phone text-gold-400"></i>
-                    <span>+91 7058122963</span>
-                </a>
-                <a href="mailto:rathodbakery@gmail.com" class="hidden sm:flex items-center gap-1.5 hover:text-gold-300 transition-colors">
-                    <i class="fa-solid fa-envelope text-gold-400"></i>
-                    <span>rathodbakery@gmail.com</span>
-                </a>
-            </div>
-
-            <!-- Right Social Icons & Login Button -->
-            <div class="flex items-center gap-3 ml-auto">
-                <div class="hidden sm:flex items-center gap-2.5 text-sm">
-                    <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-facebook"></i></a>
-                    <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-instagram"></i></a>
-                    <a href="https://youtube.com" target="_blank" rel="noopener" aria-label="YouTube" class="hover:text-gold-400 transition-colors"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="https://wa.me/917058122963" target="_blank" rel="noopener" aria-label="WhatsApp" class="hover:text-emerald-400 transition-colors"><i class="fa-brands fa-whatsapp"></i></a>
-                </div>
-                <button onclick="openLoginModal()" class="flex items-center gap-1.5 px-3 py-1 rounded-full border border-gold-400/80 bg-black/30 hover:bg-gold-500/20 text-gold-200 font-medium transition-colors">
-                    <i class="fa-solid fa-user text-[10px] text-gold-400"></i>
-                    <span>Login / Register</span>
-                </button>
-            </div>
-        </div>
+    <!-- ==================== AMBIENT BACKGROUND ORBS ==================== -->
+    <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <div class="orb-berry absolute -top-40 -left-40 w-[620px] h-[620px] rounded-full blur-3xl"></div>
+        <div class="orb-gold absolute top-[35%] -right-40 w-[560px] h-[560px] rounded-full blur-3xl"></div>
+        <div class="orb-berry absolute -bottom-40 left-[25%] w-[600px] h-[600px] rounded-full blur-3xl opacity-60"></div>
     </div>
 
-    <!-- ==================== 2. PILL-SHAPED MAIN NAVBAR ==================== -->
-    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2 pointer-events-none">
-        <div class="max-w-7xl mx-auto pointer-events-auto">
-            <div class="nav-glass-pill rounded-full px-3 sm:px-5 py-2 flex items-center justify-between gap-2">
-
-                <!-- Brand Logo with Chef Hat Badge & Wheat -->
-                <a href="#home" class="flex items-center gap-2.5 shrink-0 group">
-                    <div class="relative w-12 h-12 rounded-full bg-gradient-to-br from-amber-100 to-orange-100 border-2 border-gold-400 shadow-md flex items-center justify-center group-hover:scale-105 transition-transform">
-                        <i class="fa-solid fa-hat-chef text-berry-600 text-2xl"></i>
-                        <span class="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-gold-400 text-choco-900 flex items-center justify-center text-[9px] font-bold shadow">
-                            <i class="fa-solid fa-wheat-awn"></i>
-                        </span>
-                    </div>
-                    <div class="leading-none">
-                        <div class="flex items-center gap-1">
-                            <span class="font-script italic text-2xl sm:text-3xl font-bold text-[#c90025] drop-shadow-sm">Rathod</span>
-                            <i class="fa-solid fa-wheat-awn text-gold-500 text-xs hidden sm:inline"></i>
+    <!-- ==================== 1. FLOATING GLASSMORPHIC NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-2">
+        <div class="max-w-7xl mx-auto">
+            <nav class="glass-card rounded-2xl px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3 shrink-0 group">
+                    <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-berry-500 to-amber-500 p-[1.5px] shadow-lg group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full rounded-[10.5px] bg-obsidian flex items-center justify-center">
+                            <!-- Stylized Crown/Cake SVG -->
+                            <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M5 16L3 7l5.5 4L12 5l3.5 6L21 7l-2 9H5zm0 2h14v2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-2z"/>
+                            </svg>
                         </div>
-                        <span class="block font-script italic text-sm sm:text-base text-choco-800 -mt-1">Bakery <span class="text-[10px] font-sans not-italic font-semibold text-berry-600 ml-1 hidden md:inline">Mukhed</span></span>
+                    </div>
+                    <div class="leading-tight">
+                        <span class="font-serif text-lg sm:text-xl font-bold tracking-tight text-white">Rathod <span class="text-berry-400 italic">Bakery</span></span>
+                        <span class="block text-[10px] tracking-[0.18em] uppercase text-gold-400/90 font-semibold">Mukhed • rathodbakery.in</span>
                     </div>
                 </a>
 
-                <!-- Center Desktop Menu -->
-                <nav class="hidden lg:flex items-center gap-1 xl:gap-2 text-[13px] font-semibold text-choco-900">
-                    <a href="#home" class="px-4 py-2 rounded-full btn-pink-gloss text-white flex items-center gap-1.5">
-                        <i class="fa-solid fa-house text-xs"></i> Home
-                    </a>
-                    <a href="#about" class="px-3 py-2 rounded-full hover:bg-pink-100/80 hover:text-berry-600 transition-colors">About Us</a>
+                <!-- Desktop Links -->
+                <div class="hidden lg:flex items-center gap-6 text-[13px] font-medium text-cream/80">
+                    <a href="#home" class="hover:text-berry-400 transition-colors">Home</a>
+                    <a href="#menu" class="hover:text-berry-400 transition-colors">Menu</a>
+                    <a href="#custom-cake" class="hover:text-berry-400 transition-colors">Custom Cake</a>
+                    <a href="#best-sellers" class="hover:text-berry-400 transition-colors">Best Sellers</a>
+                    <a href="#reviews" class="hover:text-berry-400 transition-colors">Reviews</a>
+                    <a href="#contact" class="hover:text-berry-400 transition-colors">Contact</a>
+                </div>
 
-                    <!-- Products Dropdown -->
-                    <div class="relative group">
-                        <button class="px-3 py-2 rounded-full hover:bg-pink-100/80 hover:text-berry-600 transition-colors flex items-center gap-1">
-                            Our Products <i class="fa-solid fa-caret-down text-xs"></i>
-                        </button>
-                        <div class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-all duration-200 absolute left-0 top-full mt-2 w-48 bg-white rounded-2xl shadow-xl border border-pink-100 py-2 z-50">
-                            <button onclick="filterAndScroll('Cakes')" class="w-full text-left px-4 py-2 text-sm hover:bg-pink-50 hover:text-berry-600 flex items-center gap-2"><i class="fa-solid fa-cake-candles text-berry-500 w-4"></i> Cakes</button>
-                            <button onclick="filterAndScroll('Cupcakes')" class="w-full text-left px-4 py-2 text-sm hover:bg-pink-50 hover:text-berry-600 flex items-center gap-2"><i class="fa-solid fa-cupcake text-berry-500 w-4"></i> Cupcakes</button>
-                            <button onclick="filterAndScroll('Pastries')" class="w-full text-left px-4 py-2 text-sm hover:bg-pink-50 hover:text-berry-600 flex items-center gap-2"><i class="fa-solid fa-pizza-slice text-berry-500 w-4"></i> Pastries</button>
-                            <button onclick="filterAndScroll('Cookies')" class="w-full text-left px-4 py-2 text-sm hover:bg-pink-50 hover:text-berry-600 flex items-center gap-2"><i class="fa-solid fa-cookie-bite text-berry-500 w-4"></i> Cookies</button>
-                            <button onclick="filterAndScroll('Bread')" class="w-full text-left px-4 py-2 text-sm hover:bg-pink-50 hover:text-berry-600 flex items-center gap-2"><i class="fa-solid fa-bread-slice text-berry-500 w-4"></i> Bread</button>
-                            <button onclick="filterAndScroll('Snacks')" class="w-full text-left px-4 py-2 text-sm hover:bg-pink-50 hover:text-berry-600 flex items-center gap-2"><i class="fa-solid fa-burger text-berry-500 w-4"></i> Snacks</button>
-                        </div>
-                    </div>
-
-                    <a href="#best-sellers" class="px-3 py-2 rounded-full hover:bg-pink-100/80 hover:text-berry-600 transition-colors">Gallery</a>
-                    <a href="#trust-offers" class="px-3 py-2 rounded-full hover:bg-pink-100/80 hover:text-berry-600 transition-colors">Offers</a>
-                    <a href="#custom-cake" class="px-3 py-2 rounded-full hover:bg-pink-100/80 hover:text-berry-600 transition-colors">Custom Cake</a>
-                    <a href="#contact" class="px-3 py-2 rounded-full hover:bg-pink-100/80 hover:text-berry-600 transition-colors">Contact Us</a>
-                </nav>
-
-                <!-- Right Order Online Button & Mobile Menu Toggle -->
-                <div class="flex items-center gap-2">
-                    <button onclick="toggleCart()" class="btn-pink-gloss relative px-4 sm:px-6 py-2.5 rounded-full text-white text-xs sm:text-sm font-bold flex items-center gap-2">
-                        <i class="fa-solid fa-cart-shopping text-sm"></i>
-                        <span class="hidden sm:inline">Order Online</span>
-                        <span class="sm:hidden">Cart</span>
-                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-gold-400 text-choco-950 text-[11px] font-extrabold flex items-center justify-center shadow border border-white">0</span>
+                <!-- Right Actions -->
+                <div class="flex items-center gap-2.5">
+                    <!-- Cart Button -->
+                    <button onclick="toggleCart()" class="relative w-10 h-10 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-cream transition-all" aria-label="Open Cart">
+                        <i class="fa-solid fa-bag-shopping text-sm"></i>
+                        <span id="cart-badge" class="hidden absolute -top-1.5 -right-1.5 min-w-[20px] h-5 px-1 rounded-full bg-berry-500 text-white text-[10px] font-bold flex items-center justify-center shadow-lg border border-obsidian">0</span>
                     </button>
 
-                    <button onclick="toggleMobileMenu()" aria-label="Menu" class="lg:hidden w-10 h-10 rounded-full bg-pink-100 text-berry-600 flex items-center justify-center hover:bg-pink-200 transition-colors">
-                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-lg"></i>
+                    <!-- WhatsApp CTA Pill -->
+                    <a href="https://wa.me/917058122963?text=Hello%20Rathod%20Bakery!%20I%20would%20like%20to%20place%20an%20order."
+                       target="_blank" rel="noopener"
+                       class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl btn-berry animate-pulse-glow text-white text-xs font-bold">
+                        <i class="fa-brands fa-whatsapp text-sm"></i>
+                        <span>Order on WhatsApp</span>
+                    </a>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="lg:hidden w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center text-cream" aria-label="Menu">
+                        <i id="mobile-icon" class="fa-solid fa-bars"></i>
                     </button>
                 </div>
-            </div>
+            </nav>
 
-            <!-- Mobile Menu Dropdown -->
-            <div id="mobile-menu" class="hidden lg:hidden mt-2 bg-white/98 backdrop-blur-md rounded-3xl shadow-2xl border border-pink-100 p-4 space-y-1.5">
-                <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-pink-50 text-berry-600 font-semibold">Home</a>
-                <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 font-medium">About Us</a>
-                <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 font-medium">Our Products</a>
-                <a href="#best-sellers" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 font-medium">Best Sellers</a>
-                <a href="#custom-cake" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 font-medium">Custom Cake Order</a>
-                <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-pink-50 font-medium">Contact Us</a>
+            <!-- Mobile Dropdown Menu -->
+            <div id="mobile-menu" class="hidden lg:hidden mt-2 glass-card rounded-2xl p-4 space-y-2 text-sm font-medium">
+                <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl bg-white/5 text-berry-400">Home</a>
+                <a href="#menu" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5">Menu</a>
+                <a href="#custom-cake" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5">Custom Cake Studio</a>
+                <a href="#best-sellers" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5">Best Sellers</a>
+                <a href="#reviews" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5">Reviews</a>
+                <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-white/5">Contact</a>
+                <a href="https://wa.me/917058122963?text=Hello%20Rathod%20Bakery!" target="_blank" rel="noopener" class="mt-2 w-full py-2.5 rounded-xl btn-berry text-white font-bold flex items-center justify-center gap-2">
+                    <i class="fa-brands fa-whatsapp"></i> Order on WhatsApp
+                </a>
             </div>
         </div>
     </header>
 
-    <!-- ==================== 3. HERO BANNER SLIDER ==================== -->
-    <section id="home" class="relative -mt-16 pt-20 pb-24 sm:pb-28 overflow-hidden bg-[#f7e7de]">
-        <!-- Background Warm Bakery Bokeh -->
-        <div class="absolute inset-0 bg-cover bg-center opacity-45" style="background-image: url('https://images.unsplash.com/photo-1517433670267-08bbd4be890f?auto=format&fit=crop&w=1920&q=80');"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-[#fff3ec]/95 via-[#fde8ee]/80 to-[#2b140b]/55"></div>
+    <!-- ==================== 2. FULL-SCREEN CINEMATIC HERO SECTION ==================== -->
+    <section id="home" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-16 lg:pt-16 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-        <!-- Slider Arrows -->
-        <button onclick="prevSlide()" aria-label="Previous Slide" class="absolute left-3 sm:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/45 hover:bg-berry-600 text-white border border-white/60 flex items-center justify-center transition-colors shadow-lg">
-            <i class="fa-solid fa-chevron-left"></i>
-        </button>
-        <button onclick="nextSlide()" aria-label="Next Slide" class="absolute right-3 sm:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-black/45 hover:bg-berry-600 text-white border border-white/60 flex items-center justify-center transition-colors shadow-lg">
-            <i class="fa-solid fa-chevron-right"></i>
-        </button>
-
-        <!-- Slide Container -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 pt-6 pb-4">
-            <div id="hero-slides" class="relative min-h-[400px] sm:min-h-[440px] flex items-center">
-                <!-- Populated & toggled by JS -->
-            </div>
-
-            <!-- Pagination Dots -->
-            <div class="flex justify-center gap-2.5 mt-4">
-                <button onclick="goToSlide(0)" class="slider-dot w-8 h-2.5 rounded-full bg-white shadow transition-all" aria-label="Slide 1"></button>
-                <button onclick="goToSlide(1)" class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 shadow transition-all" aria-label="Slide 2"></button>
-                <button onclick="goToSlide(2)" class="slider-dot w-2.5 h-2.5 rounded-full bg-white/50 shadow transition-all" aria-label="Slide 3"></button>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== 4. FLOATING CATEGORY CARDS STRIP ==================== -->
-    <section class="relative z-20 -mt-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div id="category-strip" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4">
-            <!-- Rendered by JS -->
-        </div>
-    </section>
-
-    <!-- ==================== 5. DARK BROWN & GOLD TRUST STRIP + GIFT BANNER ==================== -->
-    <section id="trust-offers" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-6">
-        <div class="flex flex-col lg:flex-row items-stretch gap-3">
-
-            <!-- Left Dark Metallic Trust Strip -->
-            <div class="trust-strip-dark flex-1 rounded-full lg:rounded-r-none px-5 py-4 text-amber-50 grid grid-cols-2 sm:grid-cols-4 gap-4 items-center">
-                <div class="flex items-center gap-2.5 justify-center sm:justify-start">
-                    <i class="fa-solid fa-leaf text-gold-400 text-2xl shrink-0"></i>
-                    <span class="text-xs font-semibold leading-tight">100% Fresh<br>&amp; Hygienic</span>
+            <!-- Left Content -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/5 border border-berry-500/40 text-xs font-semibold text-gold-300 backdrop-blur-md">
+                    <span>✨ Freshly Baked Daily in Mukhed</span>
                 </div>
-                <div class="flex items-center gap-2.5 justify-center sm:justify-start border-l-0 sm:border-l border-amber-500/30 sm:pl-4">
-                    <i class="fa-solid fa-motorcycle text-gold-400 text-2xl shrink-0"></i>
-                    <span class="text-xs font-semibold leading-tight">Fast Home<br>Delivery</span>
-                </div>
-                <div class="flex items-center gap-2.5 justify-center sm:justify-start border-l-0 sm:border-l border-amber-500/30 sm:pl-4">
-                    <i class="fa-solid fa-award text-gold-400 text-2xl shrink-0"></i>
-                    <span class="text-xs font-semibold leading-tight">Premium<br>Quality</span>
-                </div>
-                <div class="flex items-center gap-2.5 justify-center sm:justify-start border-l-0 sm:border-l border-amber-500/30 sm:pl-4">
-                    <i class="fa-solid fa-heart text-gold-400 text-2xl shrink-0"></i>
-                    <span class="text-xs font-semibold leading-tight">Customer<br>Satisfaction</span>
-                </div>
-            </div>
 
-            <!-- Right Golden Gift Banner -->
-            <div class="gift-ribbon-gold lg:w-[390px] rounded-full lg:rounded-l-none px-6 py-3 flex items-center justify-between gap-3">
-                <div>
-                    <p class="font-hand text-xl sm:text-2xl font-bold text-choco-950 leading-tight">
-                        Make Every Occasion Special<br>with Rathod Bakery <i class="fa-regular fa-heart text-berry-600 text-base"></i>
-                    </p>
-                </div>
-                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-red-500 to-rose-700 text-gold-300 flex items-center justify-center text-2xl shadow-lg border-2 border-gold-200 shrink-0">
-                    <i class="fa-solid fa-gift"></i>
-                </div>
-            </div>
+                <h1 class="font-serif text-4xl sm:text-5xl xl:text-6xl font-bold leading-[1.1] tracking-tight text-white">
+                    Crafted with Love,<br>
+                    <span class="italic text-luxe-gradient">Baked to Perfection.</span>
+                </h1>
 
-        </div>
-    </section>
+                <p class="text-sm sm:text-base font-medium text-berry-400/95 tracking-wide">
+                    राठोड बेकरी हाऊस — मुखेडमधील प्रीमियम केक व बेकरी शॉप
+                </p>
 
-    <!-- ==================== 6. BOTTOM 3-COLUMN FEATURE ROW ==================== -->
-    <section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 mb-14">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+                <p class="text-cream/70 text-sm sm:text-base max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                    Experience artisan handcrafted cakes, decadent pastries, eggless delicacies, and crisp daily bakes made with premium ingredients and pure passion for your celebrations.
+                </p>
 
-            <!-- Left Card: About Our Bakery -->
-            <div class="lg:col-span-4 bg-white rounded-3xl p-4 shadow-xl border-2 border-pink-100 flex flex-col sm:flex-row lg:flex-row gap-4 items-center">
-                <div class="w-full sm:w-40 lg:w-36 h-44 rounded-2xl overflow-hidden shrink-0 border border-amber-200 shadow-md relative">
-                    <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=600&q=80"
-                         alt="Rathod Bakery Storefront"
-                         onerror="this.src='https://placehold.co/400x400/4a2314/fbbf24?text=Rathod+Bakery'"
-                         class="w-full h-full object-cover">
-                    <span class="absolute bottom-2 left-2 right-2 text-center bg-choco-950/85 text-gold-300 text-[10px] font-bold py-1 rounded-lg">Rathod Bakery • Mukhed</span>
-                </div>
-                <div class="flex-1">
-                    <h3 class="text-xl font-bold text-choco-950 leading-tight">
-                        About Our <span class="font-script italic text-2xl text-berry-600">Bakery</span>
-                    </h3>
-                    <p class="text-xs text-stone-600 mt-2 leading-relaxed">
-                        We are passionate about baking happiness! From delicious cakes to fresh pastries, <strong>Rathod Bakery</strong> brings you the best quality with love and care.
-                    </p>
-                    <a href="#custom-cake" class="btn-pink-gloss mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-bold">
-                        <span>Know More</span>
-                        <i class="fa-solid fa-arrow-right"></i>
+                <!-- Dual CTAs -->
+                <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2">
+                    <a href="#menu" class="btn-berry px-7 py-3.5 rounded-full text-white font-bold text-sm inline-flex items-center gap-2">
+                        <span>Explore Menu</span>
+                        <i class="fa-solid fa-arrow-right text-xs"></i>
+                    </a>
+                    <a href="#custom-cake" class="px-7 py-3.5 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 text-white font-semibold text-sm inline-flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-wand-magic-sparkles text-gold-400"></i>
+                        <span>Build Custom Cake</span>
                     </a>
                 </div>
-            </div>
 
-            <!-- Center Card: Our Best Sellers -->
-            <div id="best-sellers" class="lg:col-span-5 relative bg-white rounded-3xl pt-7 pb-4 px-4 shadow-xl border-2 border-pink-100">
-                <!-- Crown Header Badge -->
-                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gradient-to-r from-[#b10035] via-[#e11d74] to-[#b10035] text-white px-5 py-1.5 rounded-full shadow-lg border-2 border-white flex items-center gap-2 whitespace-nowrap">
-                    <i class="fa-solid fa-crown text-gold-400 text-sm"></i>
-                    <span class="font-bold text-sm tracking-wide">Our Best Sellers</span>
-                </div>
-
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 mt-2">
-                    <!-- Mini Best Seller 1 -->
-                    <button onclick="addToCart(1)" class="group bg-pink-50/70 hover:bg-pink-100 rounded-2xl p-2 text-center border border-pink-100 transition-all">
-                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=300&q=80" alt="Chocolate Cake" class="w-full h-20 object-cover rounded-xl mb-1.5 group-hover:scale-105 transition-transform">
-                        <p class="text-[11px] font-bold text-choco-900 leading-tight">Chocolate Cake</p>
-                        <p class="text-[10px] font-semibold text-berry-600">₹550 • Add +</p>
-                    </button>
-                    <!-- Mini Best Seller 2 -->
-                    <button onclick="addToCart(2)" class="group bg-pink-50/70 hover:bg-pink-100 rounded-2xl p-2 text-center border border-pink-100 transition-all">
-                        <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=300&q=80" alt="Black Forest" class="w-full h-20 object-cover rounded-xl mb-1.5 group-hover:scale-105 transition-transform">
-                        <p class="text-[11px] font-bold text-choco-900 leading-tight">Black Forest</p>
-                        <p class="text-[10px] font-semibold text-berry-600">₹400 • Add +</p>
-                    </button>
-                    <!-- Mini Best Seller 3 -->
-                    <button onclick="addToCart(3)" class="group bg-pink-50/70 hover:bg-pink-100 rounded-2xl p-2 text-center border border-pink-100 transition-all">
-                        <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=300&q=80" alt="Pineapple Cake" class="w-full h-20 object-cover rounded-xl mb-1.5 group-hover:scale-105 transition-transform">
-                        <p class="text-[11px] font-bold text-choco-900 leading-tight">Pineapple Cake</p>
-                        <p class="text-[10px] font-semibold text-berry-600">₹350 • Add +</p>
-                    </button>
-                    <!-- Mini Best Seller 4 -->
-                    <button onclick="addToCart(5)" class="group bg-pink-50/70 hover:bg-pink-100 rounded-2xl p-2 text-center border border-pink-100 transition-all">
-                        <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=300&q=80" alt="Red Velvet Cake" class="w-full h-20 object-cover rounded-xl mb-1.5 group-hover:scale-105 transition-transform">
-                        <p class="text-[11px] font-bold text-choco-900 leading-tight">Red Velvet Cake</p>
-                        <p class="text-[10px] font-semibold text-berry-600">₹520 • Add +</p>
-                    </button>
+                <!-- 3 Live Mini Stats -->
+                <div class="grid grid-cols-3 gap-3 pt-6 max-w-lg mx-auto lg:mx-0 border-t border-white/10">
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-white">100%</p>
+                        <p class="text-[11px] text-cream/60">Eggless Options</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-gold-400">1000+</p>
+                        <p class="text-[11px] text-cream/60">Happy Celebrations</p>
+                    </div>
+                    <div>
+                        <p class="text-xl sm:text-2xl font-extrabold text-berry-400">Express</p>
+                        <p class="text-[11px] text-cream/60">Delivery in Mukhed</p>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Card: Order Online Now! -->
-            <div class="lg:col-span-3 order-card-gradient rounded-3xl p-5 text-white relative overflow-hidden flex items-center gap-3">
-                <div class="w-16 h-16 rounded-2xl bg-white/15 border border-white/30 flex items-center justify-center shrink-0 text-3xl text-gold-300 shadow-lg">
-                    <i class="fa-solid fa-person-biking"></i>
-                </div>
-                <div>
-                    <h3 class="font-script italic text-2xl leading-none">Order Online</h3>
-                    <p class="font-script italic text-2xl text-gold-300 leading-tight">Now!</p>
-                    <p class="text-[11px] text-pink-100 mt-1 mb-3 leading-snug">Get Fresh Bakery Products at Your Doorstep</p>
-                    <button onclick="toggleCart()" class="px-4 py-1.5 rounded-full bg-gradient-to-r from-gold-400 to-amber-500 text-choco-950 font-bold text-xs shadow hover:brightness-110 transition-all inline-flex items-center gap-1.5">
-                        <span>Order Now</span> <i class="fa-solid fa-arrow-right"></i>
-                    </button>
+            <!-- Right Interactive 3D-Feel Cake Spotlight -->
+            <div class="lg:col-span-6 relative">
+                <div class="relative mx-auto max-w-md lg:max-w-lg">
+                    <!-- Floating Top-Left Tag -->
+                    <div class="absolute -top-4 -left-3 z-20 glass-card rounded-2xl px-3.5 py-2 flex items-center gap-2 border-berry-500/40 animate-float-slow">
+                        <span class="text-base">🔥</span>
+                        <span class="text-xs font-bold text-white">Best Seller</span>
+                    </div>
+
+                    <!-- Floating Top-Right Tag -->
+                    <div class="absolute top-6 -right-3 z-20 glass-card rounded-2xl px-3.5 py-2 flex items-center gap-2 border-gold-400/40">
+                        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                        <span class="text-xs font-semibold text-gold-300">Same-Day Fresh</span>
+                    </div>
+
+                    <!-- Main Spotlight Card -->
+                    <div class="glass-card rounded-[2rem] p-4 sm:p-5 border border-white/15 relative overflow-hidden">
+                        <div class="relative h-72 sm:h-80 rounded-[1.5rem] overflow-hidden bg-plum">
+                            <img id="hero-cake-img"
+                                 src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80"
+                                 alt="Belgian Chocolate Cake"
+                                 class="w-full h-full object-cover transition-all duration-500">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-2">
+                                <div>
+                                    <span class="veg-badge mb-1.5"></span>
+                                    <h3 id="hero-cake-title" class="font-serif text-2xl font-bold text-white leading-tight">Belgian Chocolate</h3>
+                                    <p id="hero-cake-desc" class="text-xs text-cream/75 mt-0.5">Rich dark ganache & soft sponge</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <p id="hero-cake-price" class="text-2xl font-extrabold text-gold-400">₹450</p>
+                                    <p class="text-[10px] text-cream/60">500g</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 4 Signature Cake Quick-Switcher -->
+                        <div class="grid grid-cols-4 gap-2 mt-4">
+                            <button onclick="switchHeroCake(0)" class="hero-thumb group p-1.5 rounded-xl bg-white/10 border border-berry-500 transition-all text-center">
+                                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=200&q=80" alt="Belgian Chocolate" class="w-full h-11 object-cover rounded-lg mb-1">
+                                <span class="block text-[9px] font-semibold text-white truncate">Chocolate</span>
+                            </button>
+                            <button onclick="switchHeroCake(1)" class="hero-thumb group p-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 transition-all text-center">
+                                <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=200&q=80" alt="Black Forest" class="w-full h-11 object-cover rounded-lg mb-1">
+                                <span class="block text-[9px] font-semibold text-cream/80 truncate">Black Forest</span>
+                            </button>
+                            <button onclick="switchHeroCake(2)" class="hero-thumb group p-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 transition-all text-center">
+                                <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=200&q=80" alt="Pineapple Delight" class="w-full h-11 object-cover rounded-lg mb-1">
+                                <span class="block text-[9px] font-semibold text-cream/80 truncate">Pineapple</span>
+                            </button>
+                            <button onclick="switchHeroCake(3)" class="hero-thumb group p-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 transition-all text-center">
+                                <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=200&q=80" alt="Red Velvet" class="w-full h-11 object-cover rounded-lg mb-1">
+                                <span class="block text-[9px] font-semibold text-cream/80 truncate">Red Velvet</span>
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
-
         </div>
     </section>
 
-    <!-- ==================== 7. INTERACTIVE MENU & PRODUCT GRID ==================== -->
-    <section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="text-center max-w-2xl mx-auto mb-8">
-            <span class="px-4 py-1 rounded-full bg-pink-100 text-berry-600 text-xs font-bold uppercase tracking-wider">Fresh Menu</span>
-            <h2 class="font-script italic text-4xl sm:text-5xl text-choco-900 mt-2">Explore Our Delicious Treats</h2>
-            <p class="text-stone-600 text-sm mt-2">Select a category below and add items directly to your WhatsApp order cart.</p>
+    <!-- ==================== 3. INFINITE MARQUEE TICKER RIBBON ==================== -->
+    <div class="relative z-10 marquee-track w-full overflow-hidden py-3 bg-gradient-to-r from-berry-700 via-berry-500 to-gold-500 border-y border-white/20 shadow-lg">
+        <div class="flex whitespace-nowrap animate-marquee text-xs sm:text-sm font-bold tracking-wider uppercase text-white">
+            <span class="mx-6">100% Fresh &amp; Hygienic</span>•
+            <span class="mx-6">Same-Day Custom Cakes in Mukhed</span>•
+            <span class="mx-6">Eggless Specials</span>•
+            <span class="mx-6">Fast Local Delivery</span>•
+            <span class="mx-6">Call/WhatsApp 7058122963</span>•
+            <span class="mx-6">100% Fresh &amp; Hygienic</span>•
+            <span class="mx-6">Same-Day Custom Cakes in Mukhed</span>•
+            <span class="mx-6">Eggless Specials</span>•
+            <span class="mx-6">Fast Local Delivery</span>•
+            <span class="mx-6">Call/WhatsApp 7058122963</span>•
         </div>
+    </div>
 
-        <!-- Category Filter Tabs -->
-        <div id="menu-tabs" class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10">
-            <!-- Rendered by JS -->
-        </div>
-
-        <!-- Product Grid -->
-        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            <!-- Rendered by JS -->
-        </div>
-    </section>
-
-    <!-- ==================== 7B. CUSTOM CAKE INQUIRY FORM ==================== -->
-    <section id="custom-cake" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div class="rounded-3xl bg-gradient-to-br from-choco-950 via-choco-900 to-[#4a0e2e] p-6 sm:p-10 text-white shadow-2xl border-2 border-gold-500/40 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+    <!-- ==================== 4. BENTO GRID CATEGORY SHOWCASE ==================== -->
+    <section class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
             <div>
-                <span class="inline-block px-3 py-1 rounded-full bg-gold-500/20 text-gold-300 text-xs font-semibold uppercase tracking-widest mb-3">Celebrations & Events</span>
-                <h2 class="font-script italic text-4xl sm:text-5xl text-white mb-4">Order a <span class="text-gold-400">Custom Cake</span></h2>
-                <p class="text-amber-100/80 text-sm sm:text-base leading-relaxed mb-6">
-                    Planning a birthday, anniversary, wedding, or baby shower in <strong>Mukhed</strong>? Tell us your dream flavour, weight, and design—Mr. Kapil Rathod & our bakery team will bake it fresh!
-                </p>
-                <div class="grid grid-cols-2 gap-3 text-xs sm:text-sm">
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 flex items-center gap-2.5">
-                        <i class="fa-solid fa-camera text-gold-400 text-lg"></i> Photo Print Cakes
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 flex items-center gap-2.5">
-                        <i class="fa-solid fa-seedling text-emerald-400 text-lg"></i> 100% Eggless Option
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 flex items-center gap-2.5">
-                        <i class="fa-solid fa-crown text-gold-400 text-lg"></i> Multi-Tier Wedding
-                    </div>
-                    <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15 flex items-center gap-2.5">
-                        <i class="fa-solid fa-clock text-pink-400 text-lg"></i> Same-Day Delivery
-                    </div>
-                </div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-berry-400 mb-2">Browse by Craving</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Our Artisan <span class="italic text-gold-400">Categories</span></h2>
             </div>
+            <p class="text-sm text-cream/65 max-w-sm">Tap any category to jump straight into our fresh menu and add to your WhatsApp bag.</p>
+        </div>
 
-            <form id="custom-cake-form" class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-5 sm:p-7 space-y-4">
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Large Bento: Cakes -->
+            <button onclick="filterAndScroll('Cakes')" class="bento-card col-span-2 row-span-2 relative h-72 lg:h-full min-h-[290px] rounded-3xl overflow-hidden text-left border border-white/10 group">
+                <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" alt="Cakes" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/30 to-transparent"></div>
+                <div class="absolute bottom-6 left-6 right-6 flex items-end justify-between">
                     <div>
-                        <label class="block text-xs font-medium text-gold-200 mb-1">Flavour *</label>
-                        <select id="cc-flavour" class="w-full px-3.5 py-2.5 rounded-xl bg-choco-950/80 border border-gold-400/40 text-white text-sm focus:outline-none focus:border-gold-400">
-                            <option value="Chocolate Truffle">Chocolate Truffle</option>
-                            <option value="Black Forest">Black Forest</option>
-                            <option value="Pineapple">Pineapple</option>
-                            <option value="Red Velvet">Red Velvet</option>
-                            <option value="Butterscotch">Butterscotch</option>
-                            <option value="Rasmalai Cake">Rasmalai Cake</option>
-                        </select>
+                        <span class="px-2.5 py-1 rounded-full bg-berry-500/90 text-[10px] font-bold uppercase tracking-wider text-white">Signature</span>
+                        <h3 class="font-serif text-3xl font-bold text-white mt-2">Celebration Cakes</h3>
+                        <p class="text-xs text-cream/75 mt-1">Truffle, Black Forest, Red Velvet, Cheesecake &amp; more</p>
                     </div>
-                    <div>
-                        <label class="block text-xs font-medium text-gold-200 mb-1">Weight *</label>
-                        <select id="cc-weight" class="w-full px-3.5 py-2.5 rounded-xl bg-choco-950/80 border border-gold-400/40 text-white text-sm focus:outline-none focus:border-gold-400">
-                            <option value="500g (Half Kg)">500g (Half Kg)</option>
-                            <option value="1 Kg">1 Kg</option>
-                            <option value="1.5 Kg">1.5 Kg</option>
-                            <option value="2 Kg">2 Kg</option>
-                            <option value="3 Kg+ Tiered">3 Kg+ Tiered</option>
-                        </select>
-                    </div>
+                    <span class="w-10 h-10 rounded-full bg-white/15 backdrop-blur-md flex items-center justify-center text-white group-hover:bg-berry-500 transition-colors">
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </span>
                 </div>
+            </button>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div>
-                        <label class="block text-xs font-medium text-gold-200 mb-1">Preference *</label>
-                        <select id="cc-type" class="w-full px-3.5 py-2.5 rounded-xl bg-choco-950/80 border border-gold-400/40 text-white text-sm focus:outline-none focus:border-gold-400">
-                            <option value="Eggless (Pure Veg)">Eggless (Pure Veg)</option>
-                            <option value="With Egg">With Egg</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-medium text-gold-200 mb-1">Delivery Date *</label>
-                        <input type="date" id="cc-date" required class="w-full px-3.5 py-2.5 rounded-xl bg-choco-950/80 border border-gold-400/40 text-white text-sm focus:outline-none focus:border-gold-400">
-                    </div>
+            <!-- Cupcakes -->
+            <button onclick="filterAndScroll('Cupcakes')" class="bento-card relative h-44 rounded-3xl overflow-hidden text-left border border-white/10 group">
+                <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=500&q=80" alt="Cupcakes" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                <div class="absolute bottom-4 left-4">
+                    <h3 class="font-serif text-xl font-bold text-white">Cupcakes</h3>
+                    <p class="text-[11px] text-gold-300">From ₹60</p>
                 </div>
+            </button>
 
-                <div>
-                    <label class="block text-xs font-medium text-gold-200 mb-1">Message on Cake</label>
-                    <input type="text" id="cc-msg" placeholder="e.g., Happy Birthday Aarav!" class="w-full px-3.5 py-2.5 rounded-xl bg-choco-950/80 border border-gold-400/40 text-white placeholder-stone-400 text-sm focus:outline-none focus:border-gold-400">
+            <!-- Pastries -->
+            <button onclick="filterAndScroll('Pastries')" class="bento-card relative h-44 rounded-3xl overflow-hidden text-left border border-white/10 group">
+                <img src="https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80" alt="Pastries" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                <div class="absolute bottom-4 left-4">
+                    <h3 class="font-serif text-xl font-bold text-white">Pastries</h3>
+                    <p class="text-[11px] text-gold-300">From ₹55</p>
                 </div>
+            </button>
 
-                <button type="submit" class="btn-pink-gloss w-full py-3 rounded-xl text-white font-bold text-sm flex items-center justify-center gap-2">
-                    <i class="fa-brands fa-whatsapp text-lg"></i>
-                    <span>Send Custom Cake Inquiry</span>
+            <!-- Cookies -->
+            <button onclick="filterAndScroll('Cookies')" class="bento-card relative h-44 rounded-3xl overflow-hidden text-left border border-white/10 group">
+                <img src="https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80" alt="Cookies" class="w-full h-full object-cover">
+                <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                <div class="absolute bottom-4 left-4">
+                    <h3 class="font-serif text-xl font-bold text-white">Cookies</h3>
+                    <p class="text-[11px] text-gold-300">From ₹100</p>
+                </div>
+            </button>
+
+            <!-- Bread & Snacks Split -->
+            <div class="grid grid-cols-2 gap-4">
+                <button onclick="filterAndScroll('Bread')" class="bento-card relative h-44 rounded-3xl overflow-hidden text-left border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" alt="Bread" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                    <div class="absolute bottom-3 left-3">
+                        <h3 class="font-serif text-base font-bold text-white">Bread</h3>
+                    </div>
                 </button>
-            </form>
+                <button onclick="filterAndScroll('Snacks')" class="bento-card relative h-44 rounded-3xl overflow-hidden text-left border border-white/10">
+                    <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=80" alt="Snacks" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian/90 via-obsidian/20 to-transparent"></div>
+                    <div class="absolute bottom-3 left-3">
+                        <h3 class="font-serif text-base font-bold text-white">Snacks</h3>
+                    </div>
+                </button>
+            </div>
         </div>
     </section>
 
-    <!-- ==================== 8. FOOTER ==================== -->
-    <footer id="contact" class="bg-gradient-to-b from-choco-950 to-[#140a07] text-amber-50/80 pt-14 pb-8 mt-12 border-t-4 border-gold-500">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-amber-500/20">
-                <div class="lg:col-span-2">
-                    <div class="flex items-center gap-3 mb-4">
-                        <div class="w-12 h-12 rounded-full bg-gradient-to-br from-gold-300 to-gold-500 flex items-center justify-center text-choco-950 text-2xl shadow">
-                            <i class="fa-solid fa-hat-chef"></i>
+    <!-- ==================== 5. SIGNATURE BEST SELLERS SPOTLIGHT ==================== -->
+    <section id="best-sellers" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="px-3.5 py-1 rounded-full bg-gold-400/15 border border-gold-400/30 text-gold-300 text-xs font-bold uppercase tracking-widest">
+                <i class="fa-solid fa-crown mr-1"></i> Most Loved in Mukhed
+            </span>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3">Signature <span class="italic text-luxe-gradient">Best Sellers</span></h2>
+        </div>
+
+        <div id="bestsellers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== 6. INTERACTIVE FULL MENU WITH FILTER & SEARCH ==================== -->
+    <section id="menu" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 reveal">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+            <div>
+                <p class="text-xs font-bold uppercase tracking-[0.2em] text-berry-400 mb-2">Fresh Daily Menu</p>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Explore <span class="italic text-gold-400">Everything</span></h2>
+            </div>
+
+            <!-- Live Search Input -->
+            <div class="relative w-full lg:w-80">
+                <i class="fa-solid fa-magnifying-glass absolute left-4 top-1/2 -translate-y-1/2 text-cream/40 text-sm"></i>
+                <input id="menu-search" type="text" placeholder="Search cakes, puffs, cookies..."
+                       class="w-full pl-11 pr-4 py-3 rounded-2xl bg-espresso border border-white/10 text-sm text-white placeholder-cream/40 focus:outline-none focus:border-berry-500 transition-colors">
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="menu-tabs" class="flex flex-wrap gap-2 mb-10">
+            <!-- Populated by JS -->
+        </div>
+
+        <!-- Menu Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            <!-- Populated by JS -->
+        </div>
+    </section>
+
+    <!-- ==================== 7. INTERACTIVE CUSTOM CAKE STUDIO ==================== -->
+    <section id="custom-cake" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+        <div class="glass-card rounded-[2rem] p-6 sm:p-10 border border-berry-500/25">
+            <div class="mb-8">
+                <span class="px-3 py-1 rounded-full bg-berry-500/20 text-berry-400 text-xs font-bold uppercase tracking-widest">Bespoke Studio</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white mt-3">Custom Cake <span class="italic text-gold-400">Builder</span></h2>
+                <p class="text-cream/65 text-sm mt-1">Configure your dream celebration cake and see an instant live price estimate before sending it to WhatsApp.</p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                <!-- Left Form Controls -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Flavor -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2.5">1. Select Flavour</label>
+                        <div id="cc-flavor-btns" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5"></div>
+                    </div>
+
+                    <!-- Weight -->
+                    <div>
+                        <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2.5">2. Select Weight</label>
+                        <div id="cc-weight-btns" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
+                    </div>
+
+                    <!-- Eggless Toggle & Occasion -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2.5">3. Diet Preference</label>
+                            <div class="grid grid-cols-2 gap-2.5">
+                                <button type="button" onclick="setCustomOption('diet', 'Eggless')" id="diet-eggless" class="py-2.5 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-500/15 text-emerald-300 transition-all">
+                                    <span class="veg-badge mr-1 align-middle"></span> Eggless
+                                </button>
+                                <button type="button" onclick="setCustomOption('diet', 'With Egg')" id="diet-egg" class="py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-white/5 text-cream/70 transition-all">
+                                    With Egg
+                                </button>
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-semibold uppercase tracking-wider text-gold-300 mb-2.5">4. Theme / Occasion</label>
+                            <select id="cc-theme" onchange="updateCustomPreview()" class="w-full px-3.5 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-berry-500">
+                                <option value="Birthday">Birthday</option>
+                                <option value="Anniversary">Anniversary</option>
+                                <option value="Wedding">Wedding (+₹400)</option>
+                                <option value="Kids Theme">Kids Theme (+₹250)</option>
+                                <option value="Photo Cake">Photo Cake (+₹200)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Message & Date -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-cream/70 mb-1">Message on Cake</label>
+                            <input id="cc-message" oninput="updateCustomPreview()" type="text" placeholder="e.g., Happy Birthday Aarav!" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-cream/35 focus:outline-none focus:border-berry-500">
                         </div>
                         <div>
-                            <h3 class="font-script italic text-3xl text-white leading-none">Rathod Bakery</h3>
-                            <p class="text-xs text-gold-400 font-semibold mt-1">राठोड बेकरी हाऊस • Mr. Kapil Rathod</p>
+                            <label class="block text-xs font-medium text-cream/70 mb-1">Delivery Date</label>
+                            <input id="cc-date" oninput="updateCustomPreview()" type="date" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white focus:outline-none focus:border-berry-500">
                         </div>
                     </div>
-                    <p class="text-sm text-amber-100/70 max-w-md leading-relaxed">
-                        Freshness in every bite! Crafting delicious cakes, cupcakes, pastries, cookies, fresh bread, and crispy snacks for every happy occasion in Mukhed, District Nanded.
+
+                    <!-- Name & Mobile -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-medium text-cream/70 mb-1">Your Name</label>
+                            <input id="cc-name" oninput="updateCustomPreview()" type="text" placeholder="Your full name" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-cream/35 focus:outline-none focus:border-berry-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-cream/70 mb-1">Mobile Number</label>
+                            <input id="cc-phone" oninput="updateCustomPreview()" type="tel" placeholder="10-digit mobile" class="w-full px-4 py-2.5 rounded-xl bg-obsidian border border-white/15 text-sm text-white placeholder-cream/35 focus:outline-none focus:border-berry-500">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Order Preview Ticket -->
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl bg-gradient-to-b from-plum to-obsidian border border-gold-400/30 p-6 shadow-2xl space-y-5">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4">
+                            <div>
+                                <p class="text-[10px] uppercase tracking-[0.2em] text-gold-400 font-bold">Order Preview Ticket</p>
+                                <h3 class="font-serif text-xl font-bold text-white mt-0.5">Rathod Bakery</h3>
+                            </div>
+                            <span class="w-10 h-10 rounded-full bg-berry-500/20 text-berry-400 flex items-center justify-center">
+                                <i class="fa-solid fa-cake-candles"></i>
+                            </span>
+                        </div>
+
+                        <div class="space-y-3 text-sm">
+                            <div class="flex justify-between"><span class="text-cream/60">Flavour</span><span id="prev-flavor" class="font-semibold text-white">Chocolate Truffle</span></div>
+                            <div class="flex justify-between"><span class="text-cream/60">Weight</span><span id="prev-weight" class="font-semibold text-white">1 Kg</span></div>
+                            <div class="flex justify-between"><span class="text-cream/60">Preference</span><span id="prev-diet" class="font-semibold text-emerald-400">Eggless</span></div>
+                            <div class="flex justify-between"><span class="text-cream/60">Occasion / Theme</span><span id="prev-theme" class="font-semibold text-white">Birthday</span></div>
+                            <div class="flex justify-between"><span class="text-cream/60">Cake Message</span><span id="prev-msg" class="font-semibold text-gold-300 truncate max-w-[180px]">—</span></div>
+                            <div class="flex justify-between"><span class="text-cream/60">Delivery Date</span><span id="prev-date" class="font-semibold text-white">Not selected</span></div>
+                        </div>
+
+                        <div class="border-t border-dashed border-white/15 pt-4 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs text-cream/60">Estimated Total</p>
+                                <p class="text-[10px] text-cream/40">*Final quote confirmed on WhatsApp</p>
+                            </div>
+                            <p id="prev-price" class="text-3xl font-extrabold text-luxe-gradient">₹900</p>
+                        </div>
+
+                        <button onclick="sendCustomCakeWhatsApp()" class="w-full py-3.5 rounded-xl btn-berry animate-pulse-glow text-white font-bold text-sm flex items-center justify-center gap-2">
+                            <i class="fa-brands fa-whatsapp text-lg"></i>
+                            <span>Send Custom Order to WhatsApp</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. CUSTOMER REVIEWS & TRUST STRIP ==================== -->
+    <section id="reviews" class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 reveal">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <p class="text-xs font-bold uppercase tracking-[0.2em] text-berry-400 mb-2">Mukhed Loves Us</p>
+            <h2 class="font-serif text-3xl sm:text-4xl font-bold text-white">Words From <span class="italic text-gold-400">Happy Customers</span></h2>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-14">
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex text-gold-400 text-xs gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm text-cream/80 leading-relaxed">"Ordered a 2 Kg eggless chocolate truffle photo cake for my son's birthday. Taste was super rich and fresh, delivered right on time in Mukhed!"</p>
+                <div class="pt-2 border-t border-white/10">
+                    <p class="font-bold text-white text-sm">Prashant Deshmukh</p>
+                    <p class="text-[11px] text-berry-400">Narsi Road, Mukhed</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex text-gold-400 text-xs gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+                </div>
+                <p class="text-sm text-cream/80 leading-relaxed">"Best bakery in town for Red Velvet and Dutch Truffle pastries. Very hygienic kitchen and polite service by Kapil ji."</p>
+                <div class="pt-2 border-t border-white/10">
+                    <p class="font-bold text-white text-sm">Snehal Patil</p>
+                    <p class="text-[11px] text-berry-400">Mukhed City</p>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-3xl p-6 space-y-4">
+                <div class="flex text-gold-400 text-xs gap-1">
+                    <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
+                </div>
+                <p class="text-sm text-cream/80 leading-relaxed">"Their crispy veg puffs and butter jeera cookies are a daily evening ritual at our home. Always fresh from the oven!"</p>
+                <div class="pt-2 border-t border-white/10">
+                    <p class="font-bold text-white text-sm">Rohan Kulkarni</p>
+                    <p class="text-[11px] text-berry-400">Station Road, Mukhed</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4 Trust Badges -->
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="glass-card rounded-2xl p-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-shield-heart"></i></div>
+                <div><p class="font-bold text-white text-sm">100% Hygienic</p><p class="text-[11px] text-cream/55">Clean baking standards</p></div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-gold-400/15 text-gold-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-fire-burner"></i></div>
+                <div><p class="font-bold text-white text-sm">Fresh Daily</p><p class="text-[11px] text-cream/55">Baked every morning</p></div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-berry-500/15 text-berry-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                <div><p class="font-bold text-white text-sm">Custom Designs</p><p class="text-[11px] text-cream/55">Photo &amp; tiered cakes</p></div>
+            </div>
+            <div class="glass-card rounded-2xl p-5 flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center text-lg shrink-0"><i class="fa-solid fa-motorcycle"></i></div>
+                <div><p class="font-bold text-white text-sm">Prompt Delivery</p><p class="text-[11px] text-cream/55">Across Mukhed city</p></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 9. SLEEK DARK FOOTER ==================== -->
+    <footer id="contact" class="relative z-10 border-t border-white/10 bg-obsidian/95 pt-16 pb-8 mt-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-white/10">
+                <div class="lg:col-span-2 space-y-4">
+                    <div class="flex items-center gap-3">
+                        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-berry-500 to-gold-500 p-[1.5px]">
+                            <div class="w-full h-full rounded-[10px] bg-obsidian flex items-center justify-center">
+                                <svg class="w-5 h-5 text-gold-400" viewBox="0 0 24 24" fill="currentColor">
+                                    <path d="M5 16L3 7l5.5 4L12 5l3.5 6L21 7l-2 9H5zm0 2h14v2a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-2z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-white">Rathod <span class="text-berry-400 italic">Bakery</span></h3>
+                            <p class="text-xs text-gold-400">राठोड बेकरी हाऊस • rathodbakery.in</p>
+                        </div>
+                    </div>
+                    <p class="text-sm text-cream/60 max-w-md leading-relaxed">
+                        Proprietor: <strong class="text-white">Mr. Kapil Rathod</strong> (प्रो प्रा. कपिल चंद्रकांत राठोड). Crafting unforgettable cakes, pastries, and fresh bakery delights in Mukhed.
                     </p>
                 </div>
 
                 <div>
-                    <h4 class="text-gold-400 font-bold text-sm uppercase tracking-wider mb-4">Quick Links</h4>
-                    <ul class="space-y-2 text-sm">
-                        <li><a href="#home" class="hover:text-white transition-colors">Home</a></li>
-                        <li><a href="#about" class="hover:text-white transition-colors">About Our Bakery</a></li>
-                        <li><a href="#menu" class="hover:text-white transition-colors">Our Products</a></li>
-                        <li><a href="#custom-cake" class="hover:text-white transition-colors">Custom Cake Order</a></li>
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-4">Quick Links</h4>
+                    <ul class="space-y-2.5 text-sm text-cream/70">
+                        <li><a href="#home" class="hover:text-berry-400 transition-colors">Home</a></li>
+                        <li><a href="#menu" class="hover:text-berry-400 transition-colors">Full Menu</a></li>
+                        <li><a href="#custom-cake" class="hover:text-berry-400 transition-colors">Custom Cake Builder</a></li>
+                        <li><a href="#reviews" class="hover:text-berry-400 transition-colors">Customer Reviews</a></li>
                     </ul>
                 </div>
 
                 <div>
-                    <h4 class="text-gold-400 font-bold text-sm uppercase tracking-wider mb-4">Contact Info</h4>
-                    <ul class="space-y-2.5 text-sm">
+                    <h4 class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-4">Visit &amp; Contact</h4>
+                    <ul class="space-y-3 text-sm text-cream/70">
                         <li class="flex items-start gap-2.5">
-                            <i class="fa-solid fa-location-dot text-gold-400 mt-1"></i>
-                            <span>Near Shrikant Zerox, Narsi Road, Mukhed, Tq Mukhed, Dist Nanded, Maharashtra</span>
+                            <i class="fa-solid fa-location-dot text-berry-400 mt-1"></i>
+                            <span>Near Shrikant Zerox, Narsi Road, Mukhed, Taluka Mukhed, District Nanded, Maharashtra 431715</span>
                         </li>
                         <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-phone text-gold-400"></i>
-                            <a href="tel:+917058122963" class="hover:text-white font-semibold">+91 7058122963</a>
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-base"></i>
+                            <a href="https://wa.me/917058122963" target="_blank" rel="noopener" class="hover:text-white font-semibold">+91 7058122963</a>
                         </li>
                         <li class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-globe text-gold-400"></i>
-                            <a href="https://rathodbakery.in" class="hover:text-white">rathodbakery.in</a>
+                            <i class="fa-solid fa-envelope text-gold-400"></i>
+                            <a href="mailto:rathodbakery@gmail.com" class="hover:text-white">rathodbakery@gmail.com</a>
                         </li>
                     </ul>
                 </div>
             </div>
 
-            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-amber-100/50">
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/45">
                 <p>© 2026 Rathod Bakery (rathodbakery.in). All Rights Reserved.</p>
-                <p>Owned by Mr. Kapil Rathod • Mukhed, Maharashtra</p>
+                <p>Baked with ❤️ in Mukhed, Maharashtra</p>
             </div>
         </div>
     </footer>
 
-    <!-- ==================== SLIDE-OUT WHATSAPP CART DRAWER ==================== -->
-    <div id="cart-overlay" onclick="toggleCart()" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-50"></div>
-    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
-        <div class="px-6 py-4 bg-gradient-to-r from-choco-900 to-berry-700 text-white flex items-center justify-between">
+    <!-- ==================== 10. SLIDE-OUT GLASSMORPHIC CART DRAWER ==================== -->
+    <div id="cart-overlay" onclick="toggleCart()" class="hidden fixed inset-0 bg-black/70 backdrop-blur-sm z-50"></div>
+    <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-espresso border-l border-white/10 z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 border-b border-white/10 flex items-center justify-between">
             <div class="flex items-center gap-2.5">
-                <i class="fa-solid fa-cart-shopping text-gold-300 text-xl"></i>
-                <h3 class="font-bold text-lg">Your Bakery Order</h3>
+                <i class="fa-solid fa-bag-shopping text-berry-400 text-lg"></i>
+                <h3 class="font-serif text-xl font-bold text-white">Your Order Bag</h3>
             </div>
-            <button onclick="toggleCart()" aria-label="Close Cart" class="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 flex items-center justify-center">
+            <button onclick="toggleCart()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white" aria-label="Close Cart">
                 <i class="fa-solid fa-xmark"></i>
             </button>
         </div>
 
         <div id="cart-items" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
 
-        <div class="p-5 border-t border-pink-100 bg-pink-50/50 space-y-3">
+        <div class="p-5 border-t border-white/10 bg-obsidian/90 space-y-3">
+            <input id="cart-note" type="text" placeholder="Optional delivery note / cake message..."
+                   class="w-full px-3.5 py-2.5 rounded-xl bg-white/5 border border-white/10 text-xs text-white placeholder-cream/40 focus:outline-none focus:border-berry-500">
             <div class="flex items-center justify-between">
-                <span class="font-medium text-stone-600">Subtotal</span>
-                <span id="cart-total" class="font-extrabold text-2xl text-choco-950">₹0</span>
+                <span class="text-sm text-cream/70">Subtotal</span>
+                <span id="cart-total" class="text-2xl font-extrabold text-gold-400">₹0</span>
             </div>
             <button id="checkout-btn" onclick="checkoutWhatsApp()" disabled
-                class="w-full py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-emerald-700 hover:from-emerald-700 hover:to-emerald-800 disabled:opacity-50 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg">
-                <i class="fa-brands fa-whatsapp text-xl"></i>
-                <span>Send Order on WhatsApp (+91 7058122963)</span>
+                    class="w-full py-3.5 rounded-xl btn-berry disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm flex items-center justify-center gap-2">
+                <i class="fa-brands fa-whatsapp text-lg"></i>
+                <span>Confirm Order on WhatsApp</span>
             </button>
         </div>
     </aside>
 
-    <!-- Login / Register Info Modal -->
-    <div id="login-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border-2 border-pink-100 text-center">
-            <div class="w-14 h-14 mx-auto rounded-full bg-pink-100 text-berry-600 flex items-center justify-center text-2xl mb-3">
-                <i class="fa-solid fa-user-check"></i>
-            </div>
-            <h3 class="font-bold text-xl text-choco-950">Quick WhatsApp Ordering</h3>
-            <p class="text-sm text-stone-600 mt-2 mb-5">No account password needed! Simply add items to your cart and order instantly via WhatsApp.</p>
-            <div class="flex gap-2">
-                <button onclick="closeLoginModal()" class="flex-1 py-2.5 rounded-xl bg-stone-100 hover:bg-stone-200 font-semibold text-sm text-stone-700">Close</button>
-                <a href="https://wa.me/917058122963?text=Hello%20Rathod%20Bakery!" target="_blank" class="flex-1 py-2.5 rounded-xl btn-pink-gloss text-white font-semibold text-sm flex items-center justify-center gap-1.5">
-                    <i class="fa-brands fa-whatsapp"></i> Chat Now
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-choco-950 text-white px-5 py-2.5 rounded-full shadow-2xl text-sm font-medium flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300 border border-gold-400/50">
-        <i class="fa-solid fa-circle-check text-gold-400"></i>
-        <span id="toast-msg">Added to cart!</span>
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 glass-card border-berry-500/50 text-white px-5 py-2.5 rounded-full text-xs sm:text-sm font-semibold flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="toast-msg">Added to bag!</span>
     </div>
 
     <!-- ==================== JAVASCRIPT ==================== -->
     <script>
         const WHATSAPP_NUMBER = "917058122963";
 
-        // 3 Hero Slides
-        const HERO_SLIDES = [
-            {
-                sub: "Welcome to",
-                line1: "Rathod",
-                line2: "Bakery",
-                tagline: "Freshness in Every Bite...",
-                badge: "Life is Sweeter with Rathod Bakery ♡",
-                floatText: "Sweet Moments...\nAlways with Us...",
-                cakeImg: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80",
-                sideImg: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=400&q=80"
-            },
-            {
-                sub: "Celebrate with",
-                line1: "Custom",
-                line2: "Cakes",
-                tagline: "Birthdays, Weddings & Photo Cakes...",
-                badge: "100% Eggless Options Available ♡",
-                floatText: "Baked Fresh\nEvery Morning...",
-                cakeImg: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=80",
-                sideImg: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=400&q=80"
-            },
-            {
-                sub: "Mukhed's Favorite",
-                line1: "Fresh",
-                line2: "Treats",
-                tagline: "Pastries, Cookies, Bread & Snacks...",
-                badge: "Fast Delivery in Mukhed ♡",
-                floatText: "Crafted with\nPure Love...",
-                cakeImg: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80",
-                sideImg: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80"
-            }
+        // Hero Quick-Switcher Cakes
+        const HERO_CAKES = [
+            { title: "Belgian Chocolate", desc: "Rich dark ganache & soft sponge", price: "₹450", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=80" },
+            { title: "Black Forest", desc: "Whipped cream, cherries & chocolate flakes", price: "₹400", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=900&q=80" },
+            { title: "Pineapple Delight", desc: "Juicy pineapple chunks & vanilla cream", price: "₹350", img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=900&q=80" },
+            { title: "Red Velvet", desc: "Classic velvet sponge & cream cheese frosting", price: "₹550", img: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=900&q=80" }
         ];
 
-        // 6 Floating Category Cards
-        const CATEGORY_CARDS = [
-            { name: "Cakes", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=400&q=80" },
-            { name: "Cupcakes", img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=400&q=80" },
-            { name: "Pastries", img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=400&q=80" },
-            { name: "Cookies", img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=400&q=80" },
-            { name: "Bread", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=400&q=80" },
-            { name: "Snacks", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=80" }
-        ];
-
-        // Product Menu Data
+        // Comprehensive Indian Bakery Menu
         const MENU_ITEMS = [
-            { id: 1, name: "Chocolate Truffle Cake", category: "Cakes", price: 550, weight: "500g", img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=500&q=80" },
-            { id: 2, name: "Black Forest Cake", category: "Cakes", price: 400, weight: "500g", img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=500&q=80" },
-            { id: 3, name: "Pineapple Cake", category: "Cakes", price: 350, weight: "500g", img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=500&q=80" },
-            { id: 4, name: "Butterscotch Cake", category: "Cakes", price: 420, weight: "500g", img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=500&q=80" },
-            { id: 5, name: "Red Velvet Cake", category: "Cakes", price: 520, weight: "500g", img: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=500&q=80" },
-            { id: 6, name: "Strawberry Cupcake Box", category: "Cupcakes", price: 240, weight: "Pack of 4", img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=500&q=80" },
-            { id: 7, name: "Dutch Truffle Pastry", category: "Pastries", price: 60, weight: "1 Piece", img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=500&q=80" },
-            { id: 8, name: "Choco Chip Cookies", category: "Cookies", price: 160, weight: "250g Box", img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=500&q=80" },
-            { id: 9, name: "Fresh Milk Bread", category: "Bread", price: 45, weight: "400g Loaf", img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=500&q=80" },
-            { id: 10, name: "Crispy Veg Puff", category: "Snacks", price: 25, weight: "1 Piece", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=500&q=80" }
+            { id: 1, name: "Chocolate Truffle Cake", category: "Cakes", price: 450, unit: "500g", rating: "4.9", best: true, img: "https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, name: "Black Forest Cake", category: "Cakes", price: 400, unit: "500g", rating: "4.8", best: true, img: "https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, name: "Pineapple Cake", category: "Cakes", price: 350, unit: "500g", rating: "4.8", best: true, img: "https://images.unsplash.com/photo-1535141192574-5d4897c12636?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, name: "Red Velvet Cake", category: "Cakes", price: 550, unit: "500g", rating: "4.9", best: true, img: "https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=600&q=80" },
+            { id: 5, name: "Butterscotch Crunch", category: "Cakes", price: 420, unit: "500g", rating: "4.7", best: false, img: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=600&q=80" },
+            { id: 6, name: "Blueberry Cheesecake", category: "Cakes", price: 650, unit: "500g", rating: "4.9", best: false, img: "https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80" },
+            { id: 7, name: "Choco Lava Cupcake", category: "Cupcakes", price: 60, unit: "1 Pc", rating: "4.8", best: false, img: "https://images.unsplash.com/photo-1614707267537-b85aaf00c4b7?auto=format&fit=crop&w=600&q=80" },
+            { id: 8, name: "Red Velvet Cupcake", category: "Cupcakes", price: 70, unit: "1 Pc", rating: "4.9", best: false, img: "https://images.unsplash.com/photo-1587668178277-295251f900ce?auto=format&fit=crop&w=600&q=80" },
+            { id: 9, name: "Dutch Truffle Pastry", category: "Pastries", price: 65, unit: "1 Pc", rating: "4.9", best: false, img: "https://images.unsplash.com/photo-1621303837174-89787a7d4729?auto=format&fit=crop&w=600&q=80" },
+            { id: 10, name: "Butterscotch Pastry", category: "Pastries", price: 55, unit: "1 Pc", rating: "4.7", best: false, img: "https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80" },
+            { id: 11, name: "Choco Chip Cookies", category: "Cookies", price: 120, unit: "250g", rating: "4.8", best: false, img: "https://images.unsplash.com/photo-1499636136210-6f4ee915583e?auto=format&fit=crop&w=600&q=80" },
+            { id: 12, name: "Butter Jeera Cookies", category: "Cookies", price: 100, unit: "250g", rating: "4.8", best: false, img: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=600&q=80" },
+            { id: 13, name: "Fresh Milk Bread", category: "Bread", price: 40, unit: "400g", rating: "4.7", best: false, img: "https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=600&q=80" },
+            { id: 14, name: "Multi-grain Bread", category: "Bread", price: 55, unit: "400g", rating: "4.8", best: false, img: "https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=600&q=80" },
+            { id: 15, name: "Veg Puff", category: "Snacks", price: 20, unit: "1 Pc", rating: "4.7", best: false, img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=600&q=80" },
+            { id: 16, name: "Paneer Tikka Puff", category: "Snacks", price: 35, unit: "1 Pc", rating: "4.9", best: false, img: "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80" }
         ];
 
-        const TABS = ["All", "Cakes", "Cupcakes", "Pastries", "Cookies", "Bread", "Snacks"];
-        let activeTab = "All";
-        let currentSlide = 0;
+        const CATEGORIES = ["All", "Cakes", "Cupcakes", "Pastries", "Cookies", "Bread", "Snacks"];
+        let activeCategory = "All";
+        let searchQuery = "";
         let cart = [];
 
+        // Custom Cake Studio State
+        const FLAVOR_BASE_PER_KG = {
+            "Chocolate Truffle": 900,
+            "Black Forest": 800,
+            "Pineapple": 700,
+            "Red Velvet": 1100,
+            "Butterscotch": 840,
+            "Rasmalai": 1200
+        };
+        const WEIGHTS = [0.5, 1, 1.5, 2, 3];
+        let customState = {
+            flavor: "Chocolate Truffle",
+            weight: 1,
+            diet: "Eggless"
+        };
+
         document.addEventListener("DOMContentLoaded", () => {
-            renderHeroSlide();
-            renderCategoryStrip();
+            renderBestSellers();
             renderTabs();
             renderMenu();
             renderCart();
+            renderCustomStudioControls();
+            updateCustomPreview();
 
-            // Auto-slide hero every 6 seconds
-            setInterval(nextSlide, 6000);
-
-            // Custom Cake Inquiry Submit
-            document.getElementById("custom-cake-form").addEventListener("submit", (e) => {
-                e.preventDefault();
-                const flavour = document.getElementById("cc-flavour").value;
-                const weight = document.getElementById("cc-weight").value;
-                const type = document.getElementById("cc-type").value;
-                const date = document.getElementById("cc-date").value;
-                const msg = document.getElementById("cc-msg").value.trim() || "Standard design";
-
-                const text = `*Custom Cake Inquiry - Rathod Bakery*%0A` +
-                             `🎂 Flavour: ${encodeURIComponent(flavour)}%0A` +
-                             `⚖️ Weight: ${encodeURIComponent(weight)}%0A` +
-                             `🌱 Type: ${encodeURIComponent(type)}%0A` +
-                             `📅 Delivery Date: ${encodeURIComponent(date)}%0A` +
-                             `✍️ Message: ${encodeURIComponent(msg)}`;
-                window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+            // Search input
+            document.getElementById("menu-search").addEventListener("input", (e) => {
+                searchQuery = e.target.value.trim().toLowerCase();
+                renderMenu();
             });
+
+            // Scroll reveal observer
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) entry.target.classList.add("visible");
+                });
+            }, { threshold: 0.08 });
+            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
         });
 
-        function renderHeroSlide() {
-            const s = HERO_SLIDES[currentSlide];
-            const container = document.getElementById("hero-slides");
-            container.innerHTML = `
-                <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                    <!-- Left Copy -->
-                    <div class="lg:col-span-5 text-center lg:text-left">
-                        <p class="font-script italic text-2xl sm:text-3xl text-choco-900">${s.sub}</p>
-                        <h1 class="hero-rathod-3d text-6xl sm:text-7xl xl:text-8xl leading-none -mt-1">${s.line1}</h1>
-                        <h2 class="hero-bakery-3d text-5xl sm:text-6xl xl:text-7xl leading-none -mt-2 lg:pl-12">${s.line2}</h2>
-                        <div class="flex items-center justify-center lg:justify-start gap-2 mt-3 mb-5">
-                            <i class="fa-solid fa-wheat-awn text-gold-500 text-lg"></i>
-                            <p class="font-hand text-2xl sm:text-3xl font-bold text-choco-900">${s.tagline}</p>
-                            <i class="fa-solid fa-wheat-awn text-gold-500 text-lg"></i>
-                        </div>
-                        <button onclick="filterAndScroll('Cakes')" class="btn-pink-gloss inline-flex items-center gap-2.5 px-7 py-3 rounded-full text-white font-bold text-base">
-                            <i class="fa-solid fa-cart-shopping"></i>
-                            <span>Order Now</span>
-                            <i class="fa-solid fa-arrow-right"></i>
-                        </button>
-                    </div>
+        // Hero Cake Switcher
+        function switchHeroCake(idx) {
+            const c = HERO_CAKES[idx];
+            const img = document.getElementById("hero-cake-img");
+            img.style.opacity = "0.4";
+            setTimeout(() => {
+                img.src = c.img;
+                img.alt = c.title;
+                document.getElementById("hero-cake-title").textContent = c.title;
+                document.getElementById("hero-cake-desc").textContent = c.desc;
+                document.getElementById("hero-cake-price").textContent = c.price;
+                img.style.opacity = "1";
+            }, 150);
 
-                    <!-- Center/Right Featured Cake -->
-                    <div class="lg:col-span-7 relative flex items-center justify-center">
-                        <div class="relative animate-float">
-                            <div class="w-64 h-64 sm:w-80 sm:h-80 xl:w-96 xl:h-96 rounded-full p-2.5 bg-white/85 shadow-2xl border-4 border-gold-300/70">
-                                <img src="${s.cakeImg}" alt="${s.line1} ${s.line2}" class="w-full h-full object-cover rounded-full">
-                            </div>
-                            <!-- Overlay Cake Topper Badge -->
-                            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-choco-950/90 border border-gold-400/70 text-amber-50 px-4 py-2 rounded-xl text-center shadow-2xl rotate-[-4deg] max-w-[190px]">
-                                <p class="font-hand text-lg sm:text-xl leading-tight font-bold">${s.badge}</p>
-                            </div>
-                            <!-- Side Cupcake Bubble -->
-                            <div class="hidden sm:block absolute -bottom-2 -right-6 w-28 h-28 rounded-full border-4 border-white shadow-xl overflow-hidden bg-white">
-                                <img src="${s.sideImg}" alt="Cupcakes" class="w-full h-full object-cover">
-                            </div>
-                        </div>
-
-                        <!-- Handwritten Floating Text -->
-                        <div class="hidden xl:block ml-6 text-right">
-                            <p class="font-hand text-3xl text-white drop-shadow-[0_2px_6px_rgba(0,0,0,0.65)] whitespace-pre-line leading-tight">${s.floatText}</p>
-                            <i class="fa-regular fa-heart text-gold-300 text-3xl mt-1 drop-shadow"></i>
-                        </div>
-                    </div>
-                </div>
-            `;
-
-            // Update Dots
-            document.querySelectorAll(".slider-dot").forEach((dot, idx) => {
-                if (idx === currentSlide) {
-                    dot.className = "slider-dot w-8 h-2.5 rounded-full bg-white shadow transition-all";
-                } else {
-                    dot.className = "slider-dot w-2.5 h-2.5 rounded-full bg-white/50 shadow transition-all";
-                }
+            document.querySelectorAll(".hero-thumb").forEach((btn, i) => {
+                btn.className = i === idx
+                    ? "hero-thumb group p-1.5 rounded-xl bg-white/10 border border-berry-500 transition-all text-center"
+                    : "hero-thumb group p-1.5 rounded-xl bg-white/5 border border-white/10 hover:border-white/30 transition-all text-center";
             });
         }
 
-        function nextSlide() { currentSlide = (currentSlide + 1) % HERO_SLIDES.length; renderHeroSlide(); }
-        function prevSlide() { currentSlide = (currentSlide - 1 + HERO_SLIDES.length) % HERO_SLIDES.length; renderHeroSlide(); }
-        function goToSlide(idx) { currentSlide = idx; renderHeroSlide(); }
+        function fallbackImg(el) {
+            el.onerror = null;
+            el.src = "https://placehold.co/600x400/22131d/fbbf24?text=Rathod+Bakery";
+        }
 
-        function renderCategoryStrip() {
-            document.getElementById("category-strip").innerHTML = CATEGORY_CARDS.map(cat => `
-                <button onclick="filterAndScroll('${cat.name}')" class="category-card rounded-2xl p-2 text-left flex flex-col">
-                    <div class="w-full h-24 rounded-xl overflow-hidden mb-2 bg-stone-100">
-                        <img src="${cat.img}" alt="${cat.name}" class="w-full h-full object-cover">
-                    </div>
-                    <div class="flex items-center justify-between px-1 pb-0.5">
-                        <span class="font-bold text-choco-950 text-sm">${cat.name}</span>
-                        <span class="w-6 h-6 rounded-full btn-pink-gloss text-white flex items-center justify-center text-[10px]">
-                            <i class="fa-solid fa-chevron-right"></i>
+        function renderBestSellers() {
+            const best = MENU_ITEMS.filter(i => i.best);
+            document.getElementById("bestsellers-grid").innerHTML = best.map(item => `
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1.5">
+                    <div class="relative h-48 overflow-hidden bg-plum">
+                        <img src="${item.img}" alt="${item.name}" onerror="fallbackImg(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 veg-badge"></span>
+                        <span class="absolute top-3 right-3 px-2 py-0.5 rounded-full bg-obsidian/80 backdrop-blur-md text-gold-400 text-[10px] font-bold">
+                            <i class="fa-solid fa-star mr-0.5"></i> ${item.rating}
                         </span>
                     </div>
-                </button>
+                    <div class="p-4 flex-1 flex flex-col">
+                        <h3 class="font-serif text-lg font-bold text-white leading-snug">${item.name}</h3>
+                        <p class="text-[11px] text-cream/55 mt-0.5">${item.unit} • Eggless available</p>
+                        <div class="mt-auto pt-4 flex items-center justify-between">
+                            <span class="text-xl font-extrabold text-gold-400">₹${item.price}</span>
+                            <button onclick="addToCart(${item.id})" class="btn-berry px-3.5 py-2 rounded-xl text-white text-xs font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-plus text-[10px]"></i> Add to Cart
+                            </button>
+                        </div>
+                    </div>
+                </div>
             `).join("");
         }
 
         function filterAndScroll(cat) {
-            activeTab = cat;
+            activeCategory = cat;
             renderTabs();
             renderMenu();
             document.getElementById("menu").scrollIntoView({ behavior: "smooth" });
         }
 
         function renderTabs() {
-            document.getElementById("menu-tabs").innerHTML = TABS.map(tab => `
-                <button onclick="activeTab='${tab}'; renderTabs(); renderMenu();"
-                    class="px-5 py-2 rounded-full text-sm font-semibold transition-all ${
-                        activeTab === tab
-                            ? 'btn-pink-gloss text-white'
-                            : 'bg-white text-choco-900 border border-pink-200 hover:border-berry-500 hover:text-berry-600'
+            document.getElementById("menu-tabs").innerHTML = CATEGORIES.map(cat => `
+                <button onclick="activeCategory='${cat}'; renderTabs(); renderMenu();"
+                    class="px-5 py-2 rounded-full text-xs font-bold transition-all ${
+                        activeCategory === cat
+                            ? 'btn-berry text-white'
+                            : 'bg-white/5 text-cream/75 border border-white/10 hover:border-berry-500/50 hover:text-white'
                     }">
-                    ${tab}
+                    ${cat}
                 </button>
             `).join("");
         }
 
         function renderMenu() {
-            const list = activeTab === "All" ? MENU_ITEMS : MENU_ITEMS.filter(i => i.category === activeTab);
-            document.getElementById("menu-grid").innerHTML = list.map(item => `
-                <div class="bg-white rounded-3xl overflow-hidden shadow-md border border-pink-100 hover:shadow-xl transition-all flex flex-col">
-                    <div class="relative h-44 bg-stone-100 overflow-hidden">
-                        <img src="${item.img}" alt="${item.name}" class="w-full h-full object-cover hover:scale-105 transition-transform duration-300">
-                        <span class="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-white/95 text-berry-600 text-[10px] font-bold shadow">${item.category}</span>
-                        <span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-lg bg-choco-950/80 text-gold-300 text-[11px] font-semibold">${item.weight}</span>
+            const list = MENU_ITEMS.filter(item => {
+                const matchCat = activeCategory === "All" || item.category === activeCategory;
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) || item.category.toLowerCase().includes(searchQuery);
+                return matchCat && matchSearch;
+            });
+
+            const grid = document.getElementById("menu-grid");
+            if (!list.length) {
+                grid.innerHTML = `<div class="col-span-full text-center py-12 text-cream/50">No items match your search. Try another keyword!</div>`;
+                return;
+            }
+
+            grid.innerHTML = list.map(item => {
+                const inCart = cart.find(c => c.id === item.id);
+                return `
+                <div class="glass-card rounded-3xl overflow-hidden flex flex-col group transition-all duration-300 hover:-translate-y-1">
+                    <div class="relative h-44 overflow-hidden bg-plum">
+                        <img src="${item.img}" alt="${item.name}" onerror="fallbackImg(this)" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <span class="absolute top-3 left-3 veg-badge"></span>
+                        <span class="absolute bottom-3 left-3 px-2.5 py-0.5 rounded-full bg-obsidian/80 backdrop-blur-md text-[10px] font-semibold text-cream/85">${item.category}</span>
                     </div>
                     <div class="p-4 flex-1 flex flex-col">
-                        <h3 class="font-bold text-choco-950 text-base">${item.name}</h3>
-                        <p class="text-berry-600 font-extrabold text-lg mt-0.5 mb-3">₹${item.price}</p>
-                        <button onclick="addToCart(${item.id})" class="mt-auto btn-pink-gloss w-full py-2.5 rounded-xl text-white text-xs font-bold flex items-center justify-center gap-1.5">
-                            <i class="fa-solid fa-cart-plus"></i> Add to Cart
-                        </button>
+                        <h3 class="font-bold text-white text-sm leading-snug">${item.name}</h3>
+                        <p class="text-[11px] text-cream/50 mt-0.5">${item.unit}</p>
+                        <div class="mt-auto pt-3 flex items-center justify-between">
+                            <span class="text-lg font-extrabold text-gold-400">₹${item.price}</span>
+                            ${inCart
+                                ? `<div class="flex items-center gap-2 bg-white/10 rounded-xl p-1 border border-berry-500/40">
+                                     <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg bg-obsidian text-white text-xs font-bold hover:bg-berry-500">-</button>
+                                     <span class="text-xs font-bold w-4 text-center">${inCart.qty}</span>
+                                     <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg bg-obsidian text-white text-xs font-bold hover:bg-berry-500">+</button>
+                                   </div>`
+                                : `<button onclick="addToCart(${item.id})" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-berry-500 border border-white/15 text-white text-xs font-bold transition-all">+ Add</button>`
+                            }
+                        </div>
                     </div>
-                </div>
+                </div>`;
+            }).join("");
+        }
+
+        // Custom Cake Studio
+        function renderCustomStudioControls() {
+            const flavorContainer = document.getElementById("cc-flavor-btns");
+            flavorContainer.innerHTML = Object.keys(FLAVOR_BASE_PER_KG).map(f => `
+                <button type="button" onclick="setCustomOption('flavor', '${f}')"
+                    class="py-2.5 px-2 rounded-xl text-xs font-semibold border transition-all ${
+                        customState.flavor === f
+                            ? 'bg-berry-500/20 border-berry-500 text-white shadow'
+                            : 'bg-white/5 border-white/10 text-cream/70 hover:border-white/25'
+                    }">
+                    ${f}
+                </button>
+            `).join("");
+
+            const weightContainer = document.getElementById("cc-weight-btns");
+            weightContainer.innerHTML = WEIGHTS.map(w => `
+                <button type="button" onclick="setCustomOption('weight', ${w})"
+                    class="py-2.5 rounded-xl text-xs font-bold border transition-all ${
+                        customState.weight === w
+                            ? 'bg-gold-400/20 border-gold-400 text-gold-300 shadow'
+                            : 'bg-white/5 border-white/10 text-cream/70 hover:border-white/25'
+                    }">
+                    ${w} Kg
+                </button>
             `).join("");
         }
 
+        function setCustomOption(key, val) {
+            customState[key] = val;
+            if (key === "diet") {
+                document.getElementById("diet-eggless").className = val === "Eggless"
+                    ? "py-2.5 rounded-xl text-xs font-bold border border-emerald-500 bg-emerald-500/15 text-emerald-300 transition-all"
+                    : "py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-white/5 text-cream/70 transition-all";
+                document.getElementById("diet-egg").className = val === "With Egg"
+                    ? "py-2.5 rounded-xl text-xs font-bold border border-berry-500 bg-berry-500/15 text-berry-300 transition-all"
+                    : "py-2.5 rounded-xl text-xs font-bold border border-white/10 bg-white/5 text-cream/70 transition-all";
+            }
+            renderCustomStudioControls();
+            updateCustomPreview();
+        }
+
+        function updateCustomPreview() {
+            const theme = document.getElementById("cc-theme").value;
+            const msg = document.getElementById("cc-message").value.trim() || "—";
+            const date = document.getElementById("cc-date").value || "Not selected";
+
+            let themeExtra = 0;
+            if (theme === "Wedding") themeExtra = 400;
+            if (theme === "Kids Theme") themeExtra = 250;
+            if (theme === "Photo Cake") themeExtra = 200;
+
+            const dietExtra = customState.diet === "Eggless" ? 0 : 0;
+            const estPrice = Math.round(FLAVOR_BASE_PER_KG[customState.flavor] * customState.weight + themeExtra + dietExtra);
+
+            document.getElementById("prev-flavor").textContent = customState.flavor;
+            document.getElementById("prev-weight").textContent = `${customState.weight} Kg`;
+            document.getElementById("prev-diet").textContent = customState.diet;
+            document.getElementById("prev-theme").textContent = theme;
+            document.getElementById("prev-msg").textContent = msg;
+            document.getElementById("prev-date").textContent = date;
+            document.getElementById("prev-price").textContent = `₹${estPrice}`;
+        }
+
+        function sendCustomCakeWhatsApp() {
+            const theme = document.getElementById("cc-theme").value;
+            const msg = document.getElementById("cc-message").value.trim() || "No message";
+            const date = document.getElementById("cc-date").value || "To be decided";
+            const name = document.getElementById("cc-name").value.trim() || "Customer";
+            const phone = document.getElementById("cc-phone").value.trim() || "Not provided";
+            const price = document.getElementById("prev-price").textContent;
+
+            const text = `*Custom Cake Order - Rathod Bakery (rathodbakery.in)*%0A%0A` +
+                         `👤 Name: ${encodeURIComponent(name)}%0A` +
+                         `📞 Mobile: ${encodeURIComponent(phone)}%0A` +
+                         `🎂 Flavour: ${encodeURIComponent(customState.flavor)}%0A` +
+                         `⚖️ Weight: ${customState.weight} Kg%0A` +
+                         `🌱 Preference: ${encodeURIComponent(customState.diet)}%0A` +
+                         `🎉 Theme: ${encodeURIComponent(theme)}%0A` +
+                         `✍️ Message on Cake: ${encodeURIComponent(msg)}%0A` +
+                         `📅 Delivery Date: ${encodeURIComponent(date)}%0A` +
+                         `💰 Estimated Total: ${encodeURIComponent(price)}`;
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank");
+        }
+
+        // Cart Logic
         function addToCart(id) {
-            const item = MENU_ITEMS.find(m => m.id === id);
+            const item = MENU_ITEMS.find(i => i.id === id);
             if (!item) return;
             const found = cart.find(c => c.id === id);
             if (found) found.qty += 1;
             else cart.push({ ...item, qty: 1 });
             renderCart();
-            showToast(`${item.name} added!`);
+            renderMenu();
+            showToast(`${item.name} added to bag`);
         }
 
         function updateQty(id, delta) {
@@ -851,6 +1049,13 @@
             cart[idx].qty += delta;
             if (cart[idx].qty <= 0) cart.splice(idx, 1);
             renderCart();
+            renderMenu();
+        }
+
+        function removeFromCart(id) {
+            cart = cart.filter(c => c.id !== id);
+            renderCart();
+            renderMenu();
         }
 
         function renderCart() {
@@ -867,24 +1072,27 @@
             totalEl.textContent = `₹${total}`;
             btn.disabled = qty === 0;
 
-            if (cart.length === 0) {
-                itemsEl.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-stone-400 text-center py-12"><i class="fa-solid fa-basket-shopping text-5xl mb-3 text-pink-200"></i><p class="font-semibold text-stone-600">Your cart is empty</p><p class="text-xs mt-1">Add cakes or snacks to place an order.</p></div>`;
+            if (!cart.length) {
+                itemsEl.innerHTML = `<div class="h-full flex flex-col items-center justify-center text-cream/45 text-center py-12"><i class="fa-solid fa-bag-shopping text-4xl mb-3 text-berry-500/40"></i><p class="font-semibold text-cream/75">Your bag is empty</p><p class="text-xs mt-1">Add freshly baked treats from the menu.</p></div>`;
                 return;
             }
 
             itemsEl.innerHTML = cart.map(item => `
-                <div class="flex items-center gap-3 p-3 rounded-2xl bg-pink-50/70 border border-pink-100">
-                    <img src="${item.img}" alt="${item.name}" class="w-14 h-14 rounded-xl object-cover shrink-0">
+                <div class="flex items-center gap-3 p-3 rounded-2xl bg-white/5 border border-white/10">
+                    <img src="${item.img}" alt="${item.name}" onerror="fallbackImg(this)" class="w-14 h-14 rounded-xl object-cover shrink-0">
                     <div class="flex-1 min-w-0">
-                        <h4 class="font-bold text-sm text-choco-950 truncate">${item.name}</h4>
-                        <p class="text-xs text-stone-500">₹${item.price} • ${item.weight}</p>
+                        <h4 class="font-bold text-sm text-white truncate">${item.name}</h4>
+                        <p class="text-[11px] text-cream/55">₹${item.price} • ${item.unit}</p>
                         <div class="flex items-center gap-2 mt-1.5">
-                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-md bg-white border border-pink-200 text-xs font-bold">-</button>
-                            <span class="text-xs font-bold w-5 text-center">${item.qty}</span>
-                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-md bg-white border border-pink-200 text-xs font-bold">+</button>
+                            <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-md bg-obsidian border border-white/15 text-xs font-bold hover:border-berry-500">-</button>
+                            <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-md bg-obsidian border border-white/15 text-xs font-bold hover:border-berry-500">+</button>
                         </div>
                     </div>
-                    <span class="font-extrabold text-sm text-berry-600">₹${item.price * item.qty}</span>
+                    <div class="text-right shrink-0 flex flex-col items-end gap-1.5">
+                        <span class="font-bold text-sm text-gold-400">₹${item.price * item.qty}</span>
+                        <button onclick="removeFromCart(${item.id})" class="text-[11px] text-cream/40 hover:text-berry-400" aria-label="Remove"><i class="fa-solid fa-trash"></i></button>
+                    </div>
                 </div>
             `).join("");
         }
@@ -897,20 +1105,19 @@
         function checkoutWhatsApp() {
             if (!cart.length) return;
             const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
-            const lines = cart.map(i => `• ${i.name} (${i.weight}) x ${i.qty} = ₹${i.price * i.qty}`).join("%0A");
-            const msg = `*New Order - Rathod Bakery (rathodbakery.in)*%0A%0A${lines}%0A%0A*Subtotal: ₹${total}*%0A%0APlease confirm my order.`;
+            const note = document.getElementById("cart-note").value.trim();
+            const lines = cart.map(i => `• ${i.name} (${i.unit}) x ${i.qty} = ₹${i.price * i.qty}`).join("%0A");
+            const noteText = note ? `%0A📝 Note: ${encodeURIComponent(note)}` : "";
+            const msg = `*New Order - Rathod Bakery (rathodbakery.in)*%0A%0A${lines}%0A%0A*Subtotal: ₹${total}*${noteText}%0A%0APlease confirm my order.`;
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
         }
 
         function toggleMobileMenu() {
             document.getElementById("mobile-menu").classList.toggle("hidden");
-            const icon = document.getElementById("mobile-menu-icon");
+            const icon = document.getElementById("mobile-icon");
             icon.classList.toggle("fa-bars");
             icon.classList.toggle("fa-xmark");
         }
-
-        function openLoginModal() { document.getElementById("login-modal").classList.remove("hidden"); }
-        function closeLoginModal() { document.getElementById("login-modal").classList.add("hidden"); }
 
         let toastTimer;
         function showToast(msg) {
